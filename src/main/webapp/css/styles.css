@@ -1,0 +1,281 @@
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #1d3557;
+    --success-color: #27ae60;
+    --danger-color: #e63946;
+    --warning-color: #f39c12;
+    --light-color: #f1f5f9;
+    --dark-color: #1b262c;
+    --text-color: #333;
+    --border-radius: 10px;
+    --box-shadow: 0 6px 10px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s ease;
+}
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: radial-gradient(circle at top, #f8fafc, #e5e9f0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 15px;
+}
+
+/* Contenedor general centrado */
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Encabezados */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.6rem;
+    color: var(--secondary-color);
+    text-align: center;
+}
+
+/* Enlaces */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* Listas */
+ul {
+    list-style-type: none;
+    margin: 20px 0;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+/* Contenedor principal */
+.main-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+/* Estilos para el contador de inicio de sesión */
+.login-counter {
+    background-color: var(--light-color);
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+}
+
+.login-counter strong {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+/* Estilos para el formulario de login */
+.login-container {
+    max-width: 400px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(29, 53, 87, 0.25);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    font-weight: 600;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.05);
+    text-decoration: none;
+}
+
+/* Tabla de productos / carrito */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: white;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+table th {
+    background: linear-gradient(135deg, var(--secondary-color), #457b9d);
+    color: white;
+    font-weight: 600;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+table tr:hover {
+    background-color: #edf2f7;
+}
+
+/* Mensaje de saludo de usuario */
+.user-greeting {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, rgba(230,57,70,0.08), rgba(29,53,87,0.08));
+    border-radius: var(--border-radius);
+    display: inline-block;
+}
+
+/* Botones de navegación */
+.nav-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+    color: white;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    font-weight: 600;
+    box-shadow: var(--box-shadow);
+}
+
+.nav-button:hover {
+    filter: brightness(1.05);
+    text-decoration: none;
+    color: white;
+}
+
+.nav-button.secondary {
+    background: linear-gradient(135deg, var(--secondary-color), #27496d);
+}
+
+.nav-button.secondary:hover {
+    filter: brightness(1.05);
+}
+
+/* Mensajes de error */
+.error-message {
+    background-color: rgba(230, 57, 70, 0.08);
+    color: var(--danger-color);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--danger-color);
+    margin: 20px 0;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .main-container, .login-container {
+        padding: 20px;
+        margin-top: 10px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+    }
+}
