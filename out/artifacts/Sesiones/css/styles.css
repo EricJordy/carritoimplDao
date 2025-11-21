@@ -1,14 +1,14 @@
 :root {
-    --primary-color: #3498db;
-    --secondary-color: #2c3e50;
+    --primary-color: #e63946;        /* Rojo principal */
+    --secondary-color: #1d3557;      /* Azul oscuro */
     --success-color: #27ae60;
-    --danger-color: #e74c3c;
+    --danger-color: #e63946;
     --warning-color: #f39c12;
-    --light-color: #ecf0f1;
-    --dark-color: #34495e;
+    --light-color: #f1f5f9;
+    --dark-color: #1b262c;
     --text-color: #333;
-    --border-radius: 8px;
-    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --border-radius: 10px;
+    --box-shadow: 0 6px 10px rgba(0, 0, 0, 0.12);
     --transition: all 0.3s ease;
 }
 
@@ -23,17 +23,33 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: var(--text-color);
-    background-color: #f5f7fa;
-    padding: 20px;
+    background: radial-gradient(circle at top, #f8fafc, #e5e9f0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 15px;
 }
 
+/* Contenedor general centrado */
 .container {
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 15px;
 }
 
-/* Encabezados */
+/* Contenedor principal para páginas (index, productos, carro) */
+.main-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+/* Títulos y subtítulos generales */
 h1, h2, h3, h4, h5, h6 {
     color: var(--secondary-color);
     margin-bottom: 15px;
@@ -41,17 +57,34 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
     font-size: 2.2rem;
-    border-bottom: 2px solid var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
     padding-bottom: 10px;
     margin-bottom: 25px;
+    text-align: center;
 }
 
 h3 {
-    font-size: 1.5rem;
-    color: var(--primary-color);
+    font-size: 1.6rem;
+    color: var(--secondary-color);
+    text-align: center;
 }
 
-/* Enlaces */
+/* Título reutilizable para páginas (ej: listado de productos) */
+.page-title {
+    font-size: 2rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.page-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Enlaces base */
 a {
     color: var(--primary-color);
     text-decoration: none;
@@ -63,26 +96,50 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Listas */
+/* Listas generales */
 ul {
     list-style-type: none;
     margin: 20px 0;
 }
 
-li {
-    margin-bottom: 10px;
+/* === MENÚ PRINCIPAL / BOTONES DE NAVEGACIÓN === */
+
+.nav-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center; /* centra los botones en index y otras páginas */
 }
 
-/* Contenedor principal */
-.main-container {
-    background-color: white;
+.nav-button {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+    color: white;
     border-radius: var(--border-radius);
+    transition: var(--transition);
+    font-weight: 600;
     box-shadow: var(--box-shadow);
-    padding: 30px;
-    margin-top: 20px;
+    text-align: center;
+    min-width: 180px;
 }
 
-/* Estilos para el contador de inicio de sesión */
+.nav-button:hover {
+    filter: brightness(1.05);
+    text-decoration: none;
+    color: white;
+}
+
+.nav-button.secondary {
+    background: linear-gradient(135deg, var(--secondary-color), #27496d);
+}
+
+.nav-button.secondary:hover {
+    filter: brightness(1.05);
+}
+
+/* Contador login (si lo usas en index) */
 .login-counter {
     background-color: var(--light-color);
     padding: 15px;
@@ -96,10 +153,11 @@ li {
     font-size: 1.1rem;
 }
 
-/* Estilos para el formulario de login */
+/* === LOGIN === */
+
 .login-container {
     max-width: 400px;
-    margin: 50px auto;
+    margin: 40px auto;
     background-color: white;
     padding: 30px;
     border-radius: var(--border-radius);
@@ -132,7 +190,7 @@ li {
 .form-group input[type="password"] {
     width: 100%;
     padding: 12px 15px;
-    border: 1px solid #ddd;
+    border: 1px solid #cbd5e1;
     border-radius: var(--border-radius);
     font-size: 1rem;
     transition: var(--transition);
@@ -140,13 +198,13 @@ li {
 
 .form-group input[type="text"]:focus,
 .form-group input[type="password"]:focus {
-    border-color: var(--primary-color);
+    border-color: var(--secondary-color);
     outline: none;
-    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    box-shadow: 0 0 0 2px rgba(29, 53, 87, 0.25);
 }
 
 .submit-btn {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
     border: none;
     padding: 12px 20px;
@@ -155,14 +213,16 @@ li {
     cursor: pointer;
     transition: var(--transition);
     width: 100%;
+    font-weight: 600;
 }
 
 .submit-btn:hover {
-    background-color: #2980b9;
+    filter: brightness(1.05);
     text-decoration: none;
 }
 
-/* Estilos para la tabla de productos */
+/* === TABLAS (productos, carro) === */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -170,73 +230,44 @@ table {
     box-shadow: var(--box-shadow);
     border-radius: var(--border-radius);
     overflow: hidden;
+    background-color: white;
 }
 
 table th,
 table td {
     padding: 12px 15px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 table th {
-    background-color: var(--secondary-color);
+    background: linear-gradient(135deg, var(--secondary-color), #457b9d);
     color: white;
     font-weight: 600;
 }
 
 table tr:nth-child(even) {
-    background-color: #f8f9fa;
+    background-color: #f8fafc;
 }
 
 table tr:hover {
-    background-color: #e9ecef;
+    background-color: #edf2f7;
 }
 
-/* Estilos para mensajes de usuario */
+/* Saludo al usuario (Hola Admin...) */
 .user-greeting {
-    color: var(--primary-color);
+    color: var(--secondary-color);
     font-weight: 600;
-    margin-bottom: 15px;
+    margin: 10px auto 20px auto;
     padding: 10px 15px;
-    background-color: rgba(52, 152, 219, 0.1);
+    background: linear-gradient(90deg, rgba(230,57,70,0.08), rgba(29,53,87,0.08));
     border-radius: var(--border-radius);
     display: inline-block;
 }
 
-/* Estilos para botones de navegación */
-.nav-buttons {
-    margin-top: 25px;
-    display: flex;
-    gap: 15px;
-}
-
-.nav-button {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: var(--primary-color);
-    color: white;
-    border-radius: var(--border-radius);
-    transition: var(--transition);
-}
-
-.nav-button:hover {
-    background-color: #2980b9;
-    text-decoration: none;
-    color: white;
-}
-
-.nav-button.secondary {
-    background-color: var(--secondary-color);
-}
-
-.nav-button.secondary:hover {
-    background-color: #1a252f;
-}
-
-/* Estilos para mensajes de error */
+/* Mensajes de error */
 .error-message {
-    background-color: rgba(231, 76, 60, 0.1);
+    background-color: rgba(230, 57, 70, 0.08);
     color: var(--danger-color);
     padding: 15px;
     border-radius: var(--border-radius);
@@ -244,14 +275,16 @@ table tr:hover {
     margin: 20px 0;
 }
 
-/* Estilos responsivos */
+/* Responsivo */
 @media (max-width: 768px) {
     body {
-        padding: 10px;
+        padding: 15px;
+        align-items: flex-start;
     }
 
     .main-container, .login-container {
         padding: 20px;
+        margin-top: 10px;
     }
 
     table {
@@ -261,5 +294,10 @@ table tr:hover {
 
     .nav-buttons {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-button {
+        min-width: 100%;
     }
 }

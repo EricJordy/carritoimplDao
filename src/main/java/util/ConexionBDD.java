@@ -13,8 +13,8 @@ import java.sql.SQLException;
 
 public class ConexionBDD {
 
-    // URL de la base de datos MySQL (nombre de la BD: sistemaventa)
-    private static String url = "jdbc:mysql://localhost:3306/sistemaventa?serverTimezone=UTC";
+    // URL de la base de datos MySQL (nombre de la BD: sistemaventas)
+    private static String url = "jdbc:mysql://localhost:3306/sistemaventas?serverTimezone=UTC";
 
     // Usuario y contraseña para la conexión
     private static String username = "root";

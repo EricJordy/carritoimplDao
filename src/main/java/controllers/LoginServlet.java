@@ -24,7 +24,7 @@ public class LoginServlet extends HttpServlet {
 
     // Credenciales de acceso válidas para el usuario (simples para pruebas)
     final static String USERNAME = "admin";
-    final static String PASSWORD = "1234";
+    final static String PASSWORD = "12345";
 
     // Contador de inicios de sesión a nivel de Servlet
     private int loginCounter = 0;

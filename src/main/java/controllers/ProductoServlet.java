@@ -1,9 +1,10 @@
 package controllers;
 /*
  * Autor: Eric Campoverde
- * Fecha y versión: 19/11/2025  Versión: 1.0
+ * Fecha y versión: 19/11/2025  Versión: 1.1
  * Descripción: Servlet encargado de mostrar el listado de productos.
- * Consulta los productos desde el servicio y genera una tabla HTML.
+ * Presenta un título claro y, si el usuario está autenticado
+ * un saludo bien posicionado, además de la tabla de productos.
  */
 
 import jakarta.servlet.ServletException;
@@ -28,44 +29,45 @@ public class ProductoServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        // Instancia del servicio de productos (datos simulados en memoria)
+        // Servicio de productos puede ser el simulado o el JDBC, según tu configuración
         ProductoServices service = new ProductosServicesImpl();
         List<Producto> productos = service.listar();
 
-        // Servicio de login para obtener el usuario autenticado (si existe)
+        // Servicio de login para conocer si hay un usuario autenticado
         LoginService auth = new LoginServiceSessionImpl();
         Optional<String> usernameOptional = auth.getUsername(req);
 
-        // Configuramos la respuesta como HTML con codificación UTF-8
         resp.setContentType("text/html;charset=UTF-8");
 
-        // Construcción manual del HTML usando PrintWriter
         try (PrintWriter out = resp.getWriter()) {
 
             out.println("<!DOCTYPE html>");
-            out.println("<html>");
+            out.println("<html lang='es'>");
             out.println("<head>");
             out.println("<meta charset='utf-8'>");
             out.println("<title>Listado de Productos</title>");
-            // Vinculación de la hoja de estilos principal
             out.println("<link rel='stylesheet' href='" + req.getContextPath() + "/css/styles.css'>");
             out.println("</head>");
             out.println("<body>");
-            out.println("<h1>Listado de Productos</h1>");
 
-            // Si el usuario está autenticado, se muestra un saludo personalizado
+            // Contenedor principal para mantener coherencia visual
+            out.println("<div class='main-container'>");
+
+            // Título de la página de productos
+            out.println("<h1 class='page-title'>Listado de Productos</h1>");
+
+            // Saludo al usuario autenticado, bien posicionado
             usernameOptional.ifPresent(username ->
                     out.println("<div class='user-greeting'>Hola " + username + "</div>")
             );
 
-            // Generación de la tabla HTML de productos
+            // Tabla de productos
             out.println("<table>");
             out.println("<tr>");
             out.println("<th>ID</th>");
             out.println("<th>Nombre</th>");
             out.println("<th>Tipo</th>");
 
-            // Si hay usuario autenticado, se muestran columnas adicionales
             if (usernameOptional.isPresent()) {
                 out.println("<th>Precio</th>");
                 out.println("<th>Stock</th>");
@@ -76,14 +78,12 @@ public class ProductoServlet extends HttpServlet {
             }
             out.println("</tr>");
 
-            // Se recorre la lista de productos y se generan las filas de la tabla
             for (Producto p : productos) {
                 out.println("<tr>");
                 out.println("<td>" + p.getIdProducto() + "</td>");
                 out.println("<td>" + p.getNombre() + "</td>");
                 out.println("<td>" + p.getTipo() + "</td>");
 
-                // Detalle completo solo para usuarios logueados
                 if (usernameOptional.isPresent()) {
                     out.println("<td>" + p.getPrecio() + "</td>");
                     out.println("<td>" + p.getStock() + "</td>");
@@ -100,6 +100,15 @@ public class ProductoServlet extends HttpServlet {
             }
 
             out.println("</table>");
+
+            // Botones de navegación al final de la página de productos
+            out.println("<div class='nav-buttons'>");
+            out.println("  <a href='" + req.getContextPath() + "/index.html' class='nav-button secondary'>Volver al inicio</a>");
+            out.println("  <a href='" + req.getContextPath() + "/ver-carro' class='nav-button'>Ver carrito</a>");
+            out.println("</div>");
+
+            out.println("</div>");
+
             out.println("</body>");
             out.println("</html>");
         }

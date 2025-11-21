@@ -17,6 +17,7 @@ public class DetalleCarro {
 
     // Constructor que inicializa la lista vacía
     public DetalleCarro() {
+
         this.items = new ArrayList<>();
     }
 

@@ -1,21 +1,42 @@
+<!--
+  Autor: Eric Campoverde
+  Fecha y versión: 19/11/2025  Versión: 1.0
+  Descripción: Página de inicio del sistema.
+  Proporciona un menú principal de navegación.
+  Tiene acceso rápido a productos, login, logout y carrito.
+-->
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Cabeceras Http</title>
+    <!-- Se vincula la hoja de estilos para mantener el diseño general del sistema -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body>
-<h3>Manejo de cookies Http</h3>
-<ul>
-    <li><a href="productos">mostrar productos html</a></li>
-    <br>
-    <li><a href="login">login</a></li>
-    <br>
-    <li><a href="logout">logout</a></li>
-    <br>
-    <li><a href="ver-carro">ver carro</a></li>
-</ul>
 
+<!-- Contenedor principal para centrar el contenido de la página de inicio -->
+<div class="main-container">
+    <h3>Manejo de cookies Http</h3>
+
+    <!-- Lista de opciones que actúan como menú principal del sistema -->
+    <ul>
+        <!-- Enlace para ver el listado de productos -->
+        <li><a href="productos">Mostrar productos HTML</a></li>
+        <br>
+
+        <!-- Enlace para ir al formulario de inicio de sesión -->
+        <li><a href="login">Login</a></li>
+        <br>
+
+        <!-- Enlace para cerrar sesión -->
+        <li><a href="logout">Logout</a></li>
+        <br>
+
+        <!-- Enlace para ver el carrito de compras -->
+        <li><a href="ver-carro">Ver carro</a></li>
+    </ul>
+</div>
 </body>
 </html>

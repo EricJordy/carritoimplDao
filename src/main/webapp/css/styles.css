@@ -1,6 +1,6 @@
 :root {
-    --primary-color: #e63946;
-    --secondary-color: #1d3557;
+    --primary-color: #e63946;        /* Rojo principal */
+    --secondary-color: #1d3557;      /* Azul oscuro */
     --success-color: #27ae60;
     --danger-color: #e63946;
     --warning-color: #f39c12;
@@ -39,7 +39,17 @@ body {
     padding: 0 15px;
 }
 
-/* Encabezados */
+/* Contenedor principal para páginas (index, productos, carro) */
+.main-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+/* Títulos y subtítulos generales */
 h1, h2, h3, h4, h5, h6 {
     color: var(--secondary-color);
     margin-bottom: 15px;
@@ -59,7 +69,22 @@ h3 {
     text-align: center;
 }
 
-/* Enlaces */
+/* Título reutilizable para páginas (ej: listado de productos) */
+.page-title {
+    font-size: 2rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.page-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Enlaces base */
 a {
     color: var(--primary-color);
     text-decoration: none;
@@ -71,27 +96,50 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Listas */
+/* Listas generales */
 ul {
     list-style-type: none;
     margin: 20px 0;
 }
 
-li {
-    margin-bottom: 10px;
+/* === MENÚ PRINCIPAL / BOTONES DE NAVEGACIÓN === */
+
+.nav-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center; /* centra los botones en index y otras páginas */
 }
 
-/* Contenedor principal */
-.main-container {
-    background-color: white;
+.nav-button {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+    color: white;
     border-radius: var(--border-radius);
+    transition: var(--transition);
+    font-weight: 600;
     box-shadow: var(--box-shadow);
-    padding: 30px;
-    margin: 0 auto;
-    max-width: 900px;
+    text-align: center;
+    min-width: 180px;
 }
 
-/* Estilos para el contador de inicio de sesión */
+.nav-button:hover {
+    filter: brightness(1.05);
+    text-decoration: none;
+    color: white;
+}
+
+.nav-button.secondary {
+    background: linear-gradient(135deg, var(--secondary-color), #27496d);
+}
+
+.nav-button.secondary:hover {
+    filter: brightness(1.05);
+}
+
+/* Contador login (si lo usas en index) */
 .login-counter {
     background-color: var(--light-color);
     padding: 15px;
@@ -105,7 +153,8 @@ li {
     font-size: 1.1rem;
 }
 
-/* Estilos para el formulario de login */
+/* === LOGIN === */
+
 .login-container {
     max-width: 400px;
     margin: 40px auto;
@@ -172,7 +221,8 @@ li {
     text-decoration: none;
 }
 
-/* Tabla de productos / carrito */
+/* === TABLAS (productos, carro) === */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -204,48 +254,15 @@ table tr:hover {
     background-color: #edf2f7;
 }
 
-/* Mensaje de saludo de usuario */
+/* Saludo al usuario (Hola Admin...) */
 .user-greeting {
     color: var(--secondary-color);
     font-weight: 600;
-    margin-bottom: 15px;
+    margin: 10px auto 20px auto;
     padding: 10px 15px;
     background: linear-gradient(90deg, rgba(230,57,70,0.08), rgba(29,53,87,0.08));
     border-radius: var(--border-radius);
     display: inline-block;
-}
-
-/* Botones de navegación */
-.nav-buttons {
-    margin-top: 25px;
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.nav-button {
-    display: inline-block;
-    padding: 10px 20px;
-    background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
-    color: white;
-    border-radius: var(--border-radius);
-    transition: var(--transition);
-    font-weight: 600;
-    box-shadow: var(--box-shadow);
-}
-
-.nav-button:hover {
-    filter: brightness(1.05);
-    text-decoration: none;
-    color: white;
-}
-
-.nav-button.secondary {
-    background: linear-gradient(135deg, var(--secondary-color), #27496d);
-}
-
-.nav-button.secondary:hover {
-    filter: brightness(1.05);
 }
 
 /* Mensajes de error */
@@ -277,5 +294,10 @@ table tr:hover {
 
     .nav-buttons {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-button {
+        min-width: 100%;
     }
 }
